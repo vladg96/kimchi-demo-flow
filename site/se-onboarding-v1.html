@@ -179,7 +179,6 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:20px 48px 30p
         </div>
         <div class="toolbar-actions">
           <a class="btn" href="demo-flow-v1.html">Demo flow</a>
-          <button class="btn ghost" id="printBtn" type="button">Print / Save PDF</button>
           <button class="btn ghost" id="resetPrep" type="button">Reset prep</button>
         </div>
       </div>
@@ -412,7 +411,6 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:20px 48px 30p
     refreshPrep();
     flash('Preparation reset');
   });
-  document.getElementById('printBtn').addEventListener('click', () => window.print());
 
   if ('IntersectionObserver' in window) {
     const byId = new Map(navLinks.map(link => [link.getAttribute('href').slice(1), link]));

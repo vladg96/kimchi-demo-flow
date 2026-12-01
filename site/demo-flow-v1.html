@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kimchi Demo Flow v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#18181a;--ink:#1f1f1f;--muted:#696969;--white:#fff;--surface:#f5f5f5;
+  --gray-50:#f7f7f7;--gray-100:#ebebeb;--gray-200:#bdbdbd;--warm:#f1efe9;
+  --line:#e5e5e5;--orange:#ff521d;--orange-hover:#f4572e;--orange-50:#ffece5;
+  --teal-dark:#006f6f;--teal-50:#dbf5f5;--teal-100:#aaf0f0;--turquoise:#85dede;
+  --lime:#e2ff7a;--green-50:#eff7ca;--green-200:#c3e25b;--green-300:#a3c256;
+  --green-600:#37530e;--yellow-50:#f8f1d3;--yellow-200:#fbe998;--yellow-700:#312905;
+  --focus:#407cf8;--sans:"Geist",ui-sans-serif,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:light;scrollbar-color:var(--gray-200) transparent;scrollbar-width:thin}
+body{margin:0;background:var(--surface);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:#ffd2c6;color:#4b190b}a{color:var(--teal-dark);text-decoration:none;text-underline-offset:3px}a:hover{color:var(--black);text-decoration:underline}
+button,a,input{font:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--focus);outline-offset:3px}[hidden]{display:none!important}
+.layout{max-width:1200px;margin:0 auto;padding:32px 24px 80px;display:grid;grid-template-columns:208px minmax(0,1fr);gap:32px}
+.sidebar{position:sticky;top:32px;align-self:start}.brand{padding:4px 0 0}.brand-logo{display:block;width:158px;height:auto}.brand p{margin:12px 0 0;color:var(--muted)}
+.nav{margin-top:28px;padding:12px;background:var(--surface);border-radius:12px}.nav a{display:flex;align-items:center;gap:9px;padding:10px;border-radius:6px;color:var(--muted);font-size:13px}
+.nav a::before{content:"";width:6px;height:6px;flex:0 0 6px;background:transparent}.nav a:hover{background:var(--gray-100);color:var(--ink);text-decoration:none}.nav a.active{color:var(--ink)}.nav a.active::before{background:var(--orange)}
+.page{background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px #18181a0e;overflow:hidden}.hero{padding:56px 48px 48px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(310px,.92fr);gap:40px;align-items:center}h1{font-size:clamp(42px,4vw,56px);line-height:1.1;letter-spacing:.01em;font-weight:500;margin:0 0 24px;text-wrap:balance}h1 span{display:block;color:#626262;font-weight:300}.lede{max-width:60ch;color:var(--muted);font-size:18px;line-height:1.5;margin:0}.status-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.pill{display:inline-flex;align-items:center;padding:5px 10px;border:1px solid var(--line);border-radius:200px;background:var(--gray-50);color:#474747;font:11px/1.4 var(--mono);text-transform:uppercase;white-space:nowrap}.pill.progress{background:var(--teal-50);border-color:var(--teal-100);color:#005151}
+.run-card{padding:12px 20px 18px;background:var(--black);color:var(--white);border-radius:12px;box-shadow:0 12px 32px #18181a17}.run-head{display:flex;justify-content:space-between;gap:12px;padding:8px 0 16px}.run-head code{color:var(--turquoise);font:11px var(--mono);text-transform:uppercase}.run-live{color:var(--lime);font:11px var(--mono)}
+.factory-nodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.factory-node{min-height:66px;padding:9px 8px;border:1px solid #ffffff1a;border-radius:6px;background-color:transparent;color:var(--gray-200);text-align:left;transition:border-color .15s ease}.factory-node:hover{border-color:var(--turquoise);color:var(--white)}.factory-node b{display:block;margin-bottom:5px;font:11px var(--mono);font-weight:400;color:var(--turquoise)}.factory-node span{display:block;font-size:12px;line-height:1.25}.factory-node.active{border-color:var(--lime);background-color:var(--lime);color:var(--black)}.factory-node.active b{color:var(--green-600)}.factory-node.done:not(.active){border-color:#85dede66;color:var(--turquoise)}.run-note{margin:14px 0 0;color:var(--gray-200);font-size:12px}
+.content{padding:32px 48px 56px}section{scroll-margin-top:24px;margin-bottom:44px}section+section{border-top:1px solid var(--line);padding-top:40px}h2{margin:0 0 12px;font-size:36px;line-height:1.2;font-weight:500;text-wrap:balance}h3{margin:0;font-size:28px;line-height:1.25;font-weight:500;text-wrap:balance}p{margin:8px 0}.lead{max-width:70ch;color:var(--muted);font-size:18px;line-height:1.5}.small{font-size:12px}.muted{color:var(--muted)}
+.flow-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:24px 0 16px}.flow-toolbar strong{font-weight:500}.toolbar-actions{display:flex;gap:8px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:6px 14px;border:0;border-radius:200px;background:var(--orange);color:var(--black);font:500 12px/1.5 var(--sans);transition:background .15s ease}.btn:hover:not(:disabled){background:var(--orange-hover);color:var(--black);text-decoration:none}.btn.ghost{background:#f4f4f4;color:var(--ink)}.btn.ghost:hover:not(:disabled){background:var(--gray-100)}.btn.large{min-height:44px;padding:10px 20px;font-size:14px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.demo-start{padding:32px;background:var(--warm);border-radius:12px}.demo-start p{max-width:72ch;color:#474747;font-size:16px;line-height:1.55}.start-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:24px}.start-actions .small{color:var(--muted)}#presenterApp:not(.started) .presenter-ui{display:none}#presenterApp.started .demo-start{display:none}
+.station-nav{display:flex;overflow-x:auto;margin:0 0 20px;border-bottom:1px solid var(--line);scrollbar-width:thin}.station-tab{min-width:48px;padding:12px 13px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font:500 13px var(--sans)}.station-tab:hover{background:var(--gray-50);color:var(--ink)}.station-tab.active{color:var(--ink);border-color:var(--orange)}.station-tab.complete:not(.active){color:var(--green-600);border-color:var(--green-300)}
+.station-stage{border:1px solid var(--line);border-radius:12px;overflow:hidden}.station-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:24px;background:var(--gray-50);border-bottom:1px solid var(--line)}.station-index{display:block;margin-bottom:8px;color:var(--teal-dark);font:11px var(--mono);text-transform:uppercase}.station-head h3{font-size:28px}.feature-label{display:inline-flex;align-items:center;padding:5px 10px;border-radius:200px;background:var(--orange-50);color:#7c2d18;font:11px var(--mono);white-space:nowrap}
+.station-script{display:grid;grid-template-columns:1.18fr .82fr}.script-block{padding:28px}.script-block.say{background:var(--white)}.script-block.bridge{background:var(--black);color:var(--white)}.script-label{display:block;margin-bottom:16px;color:var(--teal-dark);font:11px var(--mono);text-transform:uppercase}.bridge .script-label{color:var(--turquoise)}.say-text{margin:0;font-size:24px;line-height:1.35;font-weight:400;letter-spacing:-.01em}.bridge-text{margin:0;color:#f5f5f5;font-size:18px;line-height:1.5}
+.proof-cue{display:flex;align-items:flex-start;gap:12px;padding:16px 24px;border-top:1px solid var(--line);background:var(--gray-50);color:#474747}.proof-cue strong{flex:0 0 auto;color:var(--teal-dark);font:11px var(--mono);text-transform:uppercase;margin-top:3px}.proof-cue span{flex:1}.flow-pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}.flow-pager .middle{color:var(--muted);font:11px var(--mono)}
+.demo-complete{padding:32px;border:1px solid var(--green-200);border-radius:12px;background:var(--green-50)}.demo-complete h3{color:var(--green-600)}.demo-complete blockquote{margin:20px 0;color:var(--green-600);font-size:24px;line-height:1.4}.complete-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.script-list{margin-top:20px}.script-row{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:24px 0;border-top:1px solid var(--line)}.script-row:first-child{border-top:0}.script-number{display:grid;place-items:start center;padding-top:4px;color:var(--orange);font:11px var(--mono)}.script-row h3{font-size:20px;margin-bottom:8px}.script-feature{color:var(--teal-dark);font:11px var(--mono);text-transform:uppercase}.script-say{max-width:72ch;color:#474747;font-size:16px}.script-bridge{max-width:72ch;color:var(--muted)}.thirty-second{margin-top:20px;padding:24px;background:var(--warm);border-radius:12px;font-size:18px;line-height:1.5}
+.variants{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}.variant{padding:24px;background:var(--surface);border-radius:12px}.variant h3{font-size:20px;margin-bottom:8px}.variant p{color:var(--muted)}.callout{margin:16px 0;padding:16px 20px;border:1px solid var(--yellow-200);border-radius:12px;background:var(--yellow-50);color:var(--yellow-700)}.boundaries li{margin:10px 0}.handoff{margin-top:28px;padding:24px;background:var(--warm);border-radius:12px}.handoff-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+footer{display:flex;justify-content:space-between;gap:20px;padding:20px 48px 30px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.footer-rule{color:var(--ink);font-weight:500}
+@media(max-width:1000px){.station-script{grid-template-columns:1fr}.say-text{font-size:22px}.hero-grid{grid-template-columns:1fr}.run-card{max-width:600px}}
+@media(max-width:900px){.layout{grid-template-columns:1fr;padding:20px 16px 48px;gap:20px}.sidebar{position:static}.nav{display:none}.hero{padding:40px 24px 32px}.content{padding:28px 24px 40px}h1{font-size:44px}h2{font-size:28px}.lead{font-size:16px}.variants{grid-template-columns:1fr}.station-head{flex-direction:column;gap:12px}.feature-label{white-space:normal}}
+@media(max-width:600px){h1{font-size:38px}.hero{padding:36px 22px 28px}.content{padding:26px 20px 40px}.factory-nodes{gap:6px}.factory-node{min-height:62px;padding:8px 6px}.flow-toolbar{align-items:flex-start;flex-direction:column}.station-head,.script-block{padding:22px}.say-text{font-size:21px}.proof-cue{flex-direction:column;gap:6px}.flow-pager .middle{display:none}.demo-start,.demo-complete{padding:24px}.script-row{grid-template-columns:34px minmax(0,1fr);gap:10px}footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:#fff}.layout{display:block;padding:0}.sidebar,.run-card,.presenter-ui,.demo-start,.flow-toolbar,footer{display:none!important}.page{border:0;box-shadow:none}.hero{padding:0 0 8mm}.hero-grid{display:block}.content{padding:0}.demo-start{display:block!important}.script-row,.variant,.callout{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <img class="brand-logo" src="data:image/png;base64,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" width="158" height="35" alt="Kimchi">
+      <p>Sales Engineers + AEs<br>Demo flow</p>
+    </div>
+    <nav class="nav" aria-label="Sections">
+      <a class="active" href="#presenter">Guided flow</a>
+      <a href="#full-script">Full talk track</a>
+      <a href="#boundaries">Demo boundaries</a>
+      <a href="se-onboarding-v1.html">Onboarding</a>
+      <a href="se-certification-v1.html">Evaluation</a>
+    </nav>
+  </aside>
+
+  <main class="page">
+    <header class="hero">
+      <div class="hero-grid">
+        <div>
+          <h1>Demo Flow <span>v1.0</span></h1>
+          <p class="lede">One governed factory floor for AI-written software, from the work order to the receipt. Every station explains why the next one exists.</p>
+          <div class="status-row">
+            <span class="pill progress">9 connected stations</span>
+            <span class="pill">12-minute core loop</span>
+            <span class="pill">SE + AE field guide</span>
+          </div>
+        </div>
+        <div class="run-card" aria-label="Software factory station map">
+          <div class="run-head"><code>factory run / GTM-DEMO</code><span class="run-live">9 STATIONS</span></div>
+          <div class="factory-nodes" id="factoryNodes"></div>
+          <p class="run-note">Start with the work order, not a feature list.</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <section id="presenter">
+        <h2>The governed software factory</h2>
+        <p class="lead">A work order comes in, passes security, follows production rules, reaches the right machine, gets built safely, passes quality control, is measured and capped, and runs where the customer needs it.</p>
+        <div id="presenterApp">
+          <div class="demo-start">
+            <h3>Start with a work order, not a feature list</h3>
+            <p>“A developer places a work order. Kimchi checks their badge, applies the floor rules, sends the order through one loading dock, picks the right machine, builds it on a safe production line, inspects the code, meters the cost, stops at the budget, and can run that whole factory in your own plant.”</p>
+            <div class="start-actions">
+              <button class="btn large" id="startFlow" type="button">Start the nine-station flow</button>
+              <a class="btn ghost large" href="#full-script">Read the full talk track</a>
+              <span class="small">Your current station saves locally.</span>
+            </div>
+          </div>
+          <div class="presenter-ui">
+            <div class="flow-toolbar">
+              <strong id="flowLabel">Station 1 of 9</strong>
+              <div class="toolbar-actions"><button class="btn ghost" id="resetFlow" type="button">Reset flow</button></div>
+            </div>
+            <nav class="station-nav" id="stationNav" aria-label="Demo stations"></nav>
+            <div id="stationStage" class="station-stage" aria-live="polite">
+              <div class="station-head">
+                <div><span class="station-index" id="stationIndex"></span><h3 id="stationTitle"></h3></div>
+                <span class="feature-label" id="stationFeature"></span>
+              </div>
+              <div class="station-script">
+                <div class="script-block say"><span class="script-label">Say this</span><p class="say-text" id="stationSay"></p></div>
+                <div class="script-block bridge"><span class="script-label">Then bridge</span><p class="bridge-text" id="stationBridge"></p></div>
+              </div>
+              <div class="proof-cue"><strong>Proof cue</strong><span id="stationProof"></span></div>
+            </div>
+            <div class="demo-complete" id="demoComplete" hidden>
+              <h3>One work order. One governed factory floor.</h3>
+              <blockquote>“One request, one loop, one place to see it and one place to cap it. The pilot decides what we add next.”</blockquote>
+              <p>Close with a named owner, a dated next step and one capability the pilot will prove.</p>
+              <div class="complete-actions"><button class="btn" id="replayFlow" type="button">Replay the flow</button><a class="btn ghost" href="se-certification-v1.html#capstone">Open capstone assessment</a></div>
+            </div>
+            <div class="flow-pager" id="flowPager">
+              <button class="btn ghost" id="prevStation" type="button">Previous station</button>
+              <span class="middle" id="stationPosition">Station 1 of 9</span>
+              <button class="btn" id="nextStation" type="button">Next station</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="full-script">
+        <h2>Full talk track</h2>
+        <p class="lead">The complete sequence for preparation. In a live demo, use the guided flow and make the bridge out loud.</p>
+        <div class="script-list" id="fullScript"></div>
+        <div class="thirty-second"><strong>30-second version</strong><p>“A developer places a work order. Kimchi checks their badge, applies the floor rules, sends the order through one loading dock, picks the right machine, builds it on a safe production line, inspects the code, meters the cost, stops at the budget, and can run that whole factory in your own plant.”</p></div>
+      </section>
+
+      <section id="boundaries">
+        <h2>Keep the factory honest</h2>
+        <ul class="boundaries">
+          <li>The factory does not run without people. Admins set the rules; humans approve plans and handle exceptions.</li>
+          <li>Budgets are hard cost caps, not real-time anomaly circuit breakers.</li>
+          <li>Guardrails inspect work that passes through the Kimchi dock. Direct third-party traffic is outside that inspection.</li>
+          <li>Code Review inspects the pull request diff, not the entire repository.</li>
+          <li>Never say Kimchi replaces Kiro, Claude, Copilot or GitLab.</li>
+        </ul>
+        <div class="variants">
+          <article class="variant"><h3>Cost-first</h3><p>Emphasize entry, gateway, router, evidence and budget. Compress workspace and review.</p></article>
+          <article class="variant"><h3>Security-first</h3><p>Emphasize identity, policy, execution isolation, evidence and audit boundaries. Compress router savings.</p></article>
+          <article class="variant"><h3>Autonomy-first</h3><p>Emphasize entry, policy, Ferment plan and grade, review and evidence. Compress deployment.</p></article>
+        </div>
+        <div class="callout"><strong>Rule for every route:</strong> one demo, three doors. Do not turn it into a different product story for each buyer.</div>
+        <div class="handoff">
+          <h3>Practise the bridges, not the clicks</h3>
+          <p>Show the feature, say what it does in plain English, show one prepared proof, then explain why the next station exists.</p>
+          <div class="handoff-actions"><a class="btn" href="se-onboarding-v1.html#prepare">Practise in Onboarding</a><a class="btn ghost" href="kimchi-demo-facilitator.md" target="_blank" rel="noopener">Open facilitator guide</a></div>
+        </div>
+      </section>
+    </div>
+
+    <footer><span class="footer-rule">Kimchi Demo Flow v1.0</span><span>One request · one loop · one honest boundary</span></footer>
+  </main>
+</div>
+<script>
+(() => {
+  const STORE_KEY = 'kimchi-demo-flow-v1';
+  const stations = [
+    { short:'Work order', zone:'Factory entry', title:'The work order arrives', feature:'CLI · Studio · IDE · CI', say:'The work order arrives where the developer already works. They describe the job in plain language, and the factory starts paying attention.', bridge:'Before the order moves, the factory needs to know who sent it.', proof:'Open the prepared workspace with the repo and one plain-language request.' },
+    { short:'Badge gate', zone:'Identity', title:'The badge gate', feature:'SSO · roles · API keys · service keys', say:'Every work order carries an identity: a person, a team, a user key or an automation key. We know exactly whose order this is.', bridge:'Once we know who, the factory applies the rules for what they can use.', proof:'Show the request owner, role or key identity attached to the work.' },
+    { short:'Floor rules', zone:'Policy', title:'The production rules', feature:'Allowed models · modes · guardrails · redaction', say:'Admins write the floor rules once: which machines are allowed, how much autonomy a robot gets, and what sensitive material must be masked.', bridge:'With the rules set, the work order goes through one loading dock.', proof:'Show the model and permission policy, and name one guardrail that applies to the request.' },
+    { short:'Loading dock', zone:'Model gateway', title:'The loading dock', feature:'Hosted models · external providers · your models', say:'Every model call arrives through one dock, with one key and one invoice, whether the machine is ours, your provider’s, or inside your own factory.', bridge:'One dock gives access to many machines, so the factory must pick the right machine for the job.', proof:'Open one gateway trace and identify the provider or model endpoint used.' },
+    { short:'Machine floor', zone:'Routing', title:'The machine floor', feature:'Automatic model routing', say:'The router picks the machine. A small job goes to a cheap machine; a hard job goes to a stronger one. You pay for the machine that actually did the work.', bridge:'The machine is chosen. Now the production line can run.', proof:'Compare the auto-routed trace with the forced-model request. Name the served model.' },
+    { short:'Production line', zone:'Execution', title:'The production line', feature:'Coding agents · Ferment · remote workspaces', say:'Agents build the work. Ferment acts like a shift supervisor: it agrees the plan and acceptance criteria before production, then checks the output. Workspaces are clean rooms where the line runs without exposing its keys.', bridge:'The line produces code, and code goes straight to quality control.', proof:'Show the Ferment charter, phases and grade, then the workspace compute and network boundary.' },
+    { short:'Quality control', zone:'Review', title:'Quality control', feature:'Code Review on pull requests', say:'Every pull request gets a first inspection with the model and instructions you set for that repository. Findings come back by severity, in a fixed order, before a human spends time.', bridge:'Every station so far has produced a record.', proof:'Open one reviewed PR. Point to a critical finding, a warning, the priority order and the diff scope.' },
+    { short:'Meters', zone:'Governance', title:'The meters and the breaker', feature:'Traces · analytics · tags · budgets · export', say:'The factory meters every work order: who ran it, which machine, how many tokens, what it cost, and whether it failed. When a budget is reached, the line stops, and the records export for finance and security.', bridge:'And the factory can be located in different places.', proof:'Filter Usage by demo:sales, then show the exhausted-budget response and its exact scope.' },
+    { short:'Factory site', zone:'Deployment', title:'The factory site', feature:'Serverless · connected cluster · self-hosted', say:'Start with the managed factory. Move the machines into your plant when data or economics require it. Move the whole factory on site when regulation does. The production line does not change.', bridge:'One work order, one governed factory floor, and a clear line between what runs today and what the pilot proves.', proof:'Use the deployment diagram. State what moves at each dial position and one constraint that remains.' },
+  ];
+  const app = document.getElementById('presenterApp');
+  const stage = document.getElementById('stationStage');
+  const complete = document.getElementById('demoComplete');
+  const pager = document.getElementById('flowPager');
+  const stationNav = document.getElementById('stationNav');
+  const factoryNodes = document.getElementById('factoryNodes');
+  const flowLabel = document.getElementById('flowLabel');
+  const position = document.getElementById('stationPosition');
+  const prev = document.getElementById('prevStation');
+  const next = document.getElementById('nextStation');
+  let current = 0;
+  let started = false;
+
+  function readState() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || { current:0, started:false, complete:false }; }
+    catch (_) { return { current:0, started:false, complete:false }; }
+  }
+  function writeState(isComplete = false) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ current, started, complete:isComplete })); } catch (_) {}
+  }
+  function buildButtons() {
+    stations.forEach((station, index) => {
+      const node = document.createElement('button');
+      node.type = 'button';
+      node.className = 'factory-node';
+      node.innerHTML = '<b>' + String(index + 1).padStart(2,'0') + '</b><span>' + station.short + '</span>';
+      node.setAttribute('aria-label','Open station ' + (index + 1) + ': ' + station.title);
+      node.addEventListener('click', () => showStation(index, true));
+      factoryNodes.appendChild(node);
+
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.className = 'station-tab';
+      tab.textContent = String(index + 1).padStart(2,'0');
+      tab.title = station.title;
+      tab.setAttribute('aria-label','Open station ' + (index + 1) + ': ' + station.title);
+      tab.addEventListener('click', () => showStation(index));
+      stationNav.appendChild(tab);
+    });
+  }
+  function updateButtons() {
+    [...factoryNodes.children].forEach((button,index) => {
+      button.classList.toggle('active', started && complete.hidden && index === current);
+      button.classList.toggle('done', started && index < current);
+      button.setAttribute('aria-pressed', String(started && index === current));
+    });
+    [...stationNav.children].forEach((button,index) => {
+      button.classList.toggle('active', index === current);
+      button.classList.toggle('complete', index < current);
+      if (index === current) button.setAttribute('aria-current','step');
+      else button.removeAttribute('aria-current');
+    });
+  }
+  function showStation(index, shouldScroll = false) {
+    current = Math.max(0, Math.min(stations.length - 1, index));
+    started = true;
+    app.classList.add('started');
+    complete.hidden = true;
+    stage.hidden = false;
+    pager.hidden = false;
+    const station = stations[current];
+    document.getElementById('stationIndex').textContent = 'Station ' + String(current + 1).padStart(2,'0') + ' · ' + station.zone;
+    document.getElementById('stationTitle').textContent = station.title;
+    document.getElementById('stationFeature').textContent = station.feature;
+    document.getElementById('stationSay').textContent = '“' + station.say + '”';
+    document.getElementById('stationBridge').textContent = '“' + station.bridge + '”';
+    document.getElementById('stationProof').textContent = station.proof;
+    flowLabel.textContent = 'Station ' + (current + 1) + ' of 9';
+    position.textContent = 'Station ' + (current + 1) + ' of 9';
+    prev.disabled = current === 0;
+    next.textContent = current === stations.length - 1 ? 'Finish demo' : 'Next station';
+    updateButtons();
+    writeState(false);
+    if (shouldScroll) document.getElementById('presenter').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+  function finishDemo() {
+    complete.hidden = false;
+    stage.hidden = true;
+    pager.hidden = true;
+    flowLabel.textContent = 'Factory loop complete';
+    [...stationNav.children].forEach(button => { button.classList.remove('active'); button.classList.add('complete'); });
+    [...factoryNodes.children].forEach(button => { button.classList.remove('active'); button.classList.add('done'); });
+    writeState(true);
+    complete.scrollIntoView({ behavior:'smooth', block:'center' });
+  }
+  function resetFlow() {
+    current = 0;
+    started = false;
+    app.classList.remove('started');
+    complete.hidden = true;
+    stage.hidden = false;
+    pager.hidden = false;
+    flowLabel.textContent = 'Station 1 of 9';
+    position.textContent = 'Station 1 of 9';
+    updateButtons();
+    writeState(false);
+    document.getElementById('presenter').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+  function renderFullScript() {
+    const list = document.getElementById('fullScript');
+    stations.forEach((station,index) => {
+      const row = document.createElement('article');
+      row.className = 'script-row';
+      const number = document.createElement('span');
+      number.className = 'script-number';
+      number.textContent = String(index + 1).padStart(2,'0');
+      const body = document.createElement('div');
+      const title = document.createElement('h3');
+      title.textContent = station.title;
+      const feature = document.createElement('p');
+      feature.className = 'script-feature';
+      feature.textContent = station.feature;
+      const say = document.createElement('p');
+      say.className = 'script-say';
+      say.textContent = '“' + station.say + '”';
+      const bridge = document.createElement('p');
+      bridge.className = 'script-bridge';
+      bridge.textContent = 'Bridge: “' + station.bridge + '”';
+      body.append(title,feature,say,bridge);
+      row.append(number,body);
+      list.appendChild(row);
+    });
+  }
+  buildButtons();
+  renderFullScript();
+  const state = readState();
+  current = Math.max(0, Math.min(stations.length - 1, Number(state.current) || 0));
+  if (state.started) {
+    showStation(current);
+    if (state.complete) finishDemo();
+  } else {
+    updateButtons();
+  }
+  document.getElementById('startFlow').addEventListener('click', () => showStation(0));
+  document.getElementById('prevStation').addEventListener('click', () => showStation(current - 1));
+  next.addEventListener('click', () => current === stations.length - 1 ? finishDemo() : showStation(current + 1));
+  document.getElementById('resetFlow').addEventListener('click', resetFlow);
+  document.getElementById('replayFlow').addEventListener('click', () => showStation(0));
+  document.addEventListener('keydown', event => {
+    if (!started || !complete.hidden || event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.key === 'ArrowRight') { event.preventDefault(); next.click(); }
+    if (event.key === 'ArrowLeft' && current > 0) { event.preventDefault(); prev.click(); }
+  });
+})();
+</script>
+</body>
+</html>

@@ -14,6 +14,19 @@
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:48px;background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px #18181a0e}h1{margin:0 0 20px;font-size:clamp(42px,5vw,60px);line-height:1.1;font-weight:500;letter-spacing:.01em;text-wrap:balance}h1 span{display:block;color:#626262;font-weight:300}.lede{max-width:60ch;margin:0;color:var(--muted);font-size:18px}.status{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.pill{padding:5px 10px;border:1px solid var(--line);border-radius:200px;background:var(--teal-50);color:var(--teal-dark);font:11px var(--mono);text-transform:uppercase}
 .run{padding:12px 20px;background:var(--black);color:var(--white);border-radius:12px;box-shadow:0 12px 32px #18181a17}.run-head{display:flex;justify-content:space-between;gap:12px;padding:8px 0 16px}.run-head code{color:var(--teal);font:11px var(--mono);text-transform:uppercase}.run-live{color:var(--lime);font:11px var(--mono)}.run-row{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-top:1px solid #ffffff1a}.run-row span{color:var(--gray-200);font:11px var(--mono);text-transform:uppercase}.run-row strong{font-size:14px;font-weight:400}
 .launch{margin-top:24px;background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden}.launch a{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:18px;padding:28px 32px;border-top:1px solid var(--line);transition:background .15s ease}.launch a:first-child{border-top:0}.launch a:hover{background:var(--surface)}.launch .num{color:var(--orange);font:11px var(--mono)}.launch h2{margin:0 0 5px;font-size:24px;line-height:1.25;font-weight:500}.launch p{margin:0;color:var(--muted);font-size:16px}.launch .go{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--orange);color:var(--black);font-size:18px;font-weight:500}.launch a:hover .go{background:var(--orange-hover)}
+.spine{margin-top:24px;padding:32px;background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px #18181a0e}
+.spine-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:24px}
+.spine-head h2{margin:0;font-size:30px;line-height:1.2;font-weight:500;letter-spacing:0}
+.spine-head p{margin:8px 0 0;max-width:72ch;color:var(--muted);font-size:16px}
+.spine-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.spine-list li{padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.spine-list .num{display:block;margin-bottom:8px;color:var(--orange);font:11px var(--mono);text-transform:uppercase}
+.spine-list strong{display:block;margin-bottom:5px;font-size:16px;font-weight:500}
+.spine-list span{display:block;color:var(--muted);font-size:13px;line-height:1.45}
+.spine-script{margin-top:22px;padding:22px;border-radius:12px;background:var(--warm);color:#474747}
+.spine-script strong{display:block;margin-bottom:7px;color:var(--ink)}
+.spine-script p{margin:0;max-width:95ch;font-size:15px}
+@media(max-width:850px){.spine{padding:24px}.spine-head{flex-direction:column;align-items:flex-start}.spine-list{grid-template-columns:1fr}.spine-head h2{font-size:26px}}
 .note{display:flex;justify-content:space-between;gap:24px;margin-top:24px;padding:20px 24px;background:var(--warm);border-radius:12px;color:#474747}.note strong{color:var(--ink)}footer{display:flex;justify-content:space-between;gap:20px;padding:28px 0 0;color:var(--muted);font-size:12px}.footer-rule{color:var(--ink);font-weight:500}
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding:32px}.launch a{grid-template-columns:42px 1fr auto;padding:24px 20px}.note{flex-direction:column;gap:8px}}
 @media(max-width:520px){.page{padding:20px 16px 40px}.brand{align-items:flex-start;flex-direction:column;gap:12px}.brand p{padding:0;border:0}.hero{padding:28px 22px}h1{font-size:40px}.launch h2{font-size:21px}.launch p{font-size:14px}.launch .num{display:none}.launch a{grid-template-columns:1fr auto;gap:12px}footer{flex-direction:column}}
@@ -33,6 +46,29 @@
       <a href="demo-flow-v1.html"><span class="num">02</span><div><h2>Interactive Demo Flow</h2><p>Present the nine-station software-factory story with proof cues and honest boundaries.</p></div><span class="go" aria-hidden="true">→</span></a>
       <a href="se-certification-v1.html"><span class="num">03</span><div><h2>Knowledge evaluation</h2><p>Complete 16 questions, write eight evidence notes and prepare for the live capstone.</p></div><span class="go" aria-hidden="true">→</span></a>
     </nav>
+    <section class="spine" aria-labelledby="spineTitle">
+      <div class="spine-head">
+        <div>
+          <h2 id="spineTitle">Canonical technical demo spine</h2>
+          <p>Use this after the 30-second framing. Each step answers the next buyer objection, so the story stays connected instead of becoming a feature tour.</p>
+        </div>
+        <span class="pill">Bridge first · features second</span>
+      </div>
+      <ol class="spine-list">
+        <li><span class="num">01</span><strong>Trust the model path</strong><span>Regional open-weight hosting and no training on customer data. Therefore real traffic can land on the platform.</span></li>
+        <li><span class="num">02</span><strong>Keep existing tools, gain control</strong><span>Claude and Codex subscriptions can pass through the gateway. Therefore adoption does not require a tool migration.</span></li>
+        <li><span class="num">03</span><strong>Keep sensitive work inside</strong><span>Self-host models or the full stack when data cannot leave. Therefore regulated teams are not excluded.</span></li>
+        <li><span class="num">04</span><strong>Stop runaway spend</strong><span>Budgets and model permissions run from organization to user to key. Therefore cost and access stay governed.</span></li>
+        <li><span class="num">05</span><strong>Route without losing availability</strong><span>Auto-routing selects the right model and fails over when limits hit. Therefore cost control does not create outages.</span></li>
+        <li><span class="num">06</span><strong>Satisfy security and audit</strong><span>PII and secrets can be redacted, and prompt tracing is opt-in. Therefore governance does not require blind trust.</span></li>
+        <li><span class="num">07</span><strong>Prove value, not tokens</strong><span>Usage maps to PRs and tickets. Therefore spend becomes business evidence.</span></li>
+        <li><span class="num">08</span><strong>Keep quality in the PR</strong><span>Code Review appears directly in GitHub, GitLab or Azure DevOps. Therefore output enters the normal engineering workflow.</span></li>
+      </ol>
+      <div class="spine-script">
+        <strong>Short spoken version</strong>
+        <p>Start with the model and data path. Once you trust that, connect your existing Claude and Codex usage through the Kimchi gateway. That gives you budgets, permissions, routing, failover, redaction and audit. Reporting maps usage back to PRs and tickets, so spend becomes value. Code Review keeps quality inside the PR. Your tools keep working because the gateway is OpenAI compatible. Remote workspaces give agents controlled autonomy, with dependencies, network access and credentials governed. Then the work item becomes the complete story: task in, plan and code out, PR reviewed, cost visible.</p>
+      </div>
+    </section>
     <div class="note"><span><strong>Local by design.</strong> Progress stays in your browser.</span><span>Use downloaded evidence and assessor sign-off for the official record.</span></div>
   </main>
   <footer><span class="footer-rule">Kimchi GTM Enablement</span><span>One work order · one connected learning loop</span></footer>

@@ -9,6 +9,7 @@ const documents = [
   'se-onboarding-v1.html',
   'se-certification-v1.html',
   'demo-flow-v1.html',
+  'kimchi-pitch-short-long.html',
 ];
 const required = [
   ...documents,

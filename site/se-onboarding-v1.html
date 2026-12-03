@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kimchi SE + AE Onboarding v1.0</title>
+<title>Kimchi SE + AE Onboarding v1.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -78,6 +78,11 @@ h3{margin:0;font-size:20px;line-height:1.35;font-weight:500}
 p{margin:8px 0}
 .lead{max-width:70ch;color:var(--muted);font-size:18px;line-height:1.5}
 .contract{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.pitch-lengths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.pitch-lengths article{display:flex;flex-direction:column;padding:24px;background:var(--surface);border-radius:12px}
+.pitch-lengths h3{margin:0 0 8px}
+.pitch-lengths p{margin:0 0 18px;color:#474747}
+.pitch-lengths .btn{margin-top:auto}
 .box{padding:24px;background:var(--surface);border-radius:12px}
 .box ol,.box ul{margin:12px 0 0;padding-left:20px}
 .box li{margin:7px 0}
@@ -111,7 +116,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:20px 48px 30p
   .hero{padding:40px 24px 32px}.hero-grid{grid-template-columns:1fr;gap:32px}
   .run-card{max-width:520px}.content{padding:28px 24px 40px}
   h1{font-size:44px}h2{font-size:28px}.lead{font-size:16px}
-  .contract,.modules{grid-template-columns:1fr}
+  .contract,.modules,.pitch-lengths{grid-template-columns:1fr}
 }
 @media(max-width:600px){
   h1{font-size:38px}.toolbar{align-items:flex-start;flex-direction:column}
@@ -141,6 +146,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:20px 48px 30p
     </div>
     <nav class="nav" aria-label="Sections">
       <a href="#how">How evaluation works</a>
+      <a href="#pitch-lengths">Pitch lengths</a>
       <a href="#prepare">Preparation plan</a>
       <a href="#verify">Claims discipline</a>
       <a href="#ready">Ready to evaluate</a>
@@ -153,9 +159,10 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:20px 48px 30p
     <header class="hero">
       <div class="hero-grid">
         <div>
-          <h1>SE + AE Onboarding <span>v1.0</span></h1>
-          <p class="lede">Prepare for the evaluation by learning the governed software factory, practising each proof and writing down the boundaries. Mark a module ready only when you can reproduce it without prompting.</p>
+          <h1>SE + AE Onboarding <span>v1.1</span></h1>
+          <p class="lede">Prepare for the evaluation by learning the governed software factory, practising three pitch lengths and writing down the boundaries. Mark a module ready only when you can reproduce it without prompting.</p>
           <div class="status-row">
+            <span class="pill progress">3 pitch lengths</span>
             <span class="pill progress">8 preparation modules</span>
             <span class="pill">Read · practise · prove</span>
             <span class="pill">SE + AE track</span>
@@ -163,7 +170,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:20px 48px 30p
         </div>
         <div class="run-card" aria-label="Preparation plan summary">
           <div class="run-head"><code>onboarding plan / GTM-01</code><span class="run-live">LOCAL</span></div>
-          <div><span>Steps</span><strong>8 modules · one capstone</strong></div>
+          <div><span>Steps</span><strong>3 pitch lengths · 8 modules</strong></div>
           <div><span>Method</span><strong>Study · reproduce · explain</strong></div>
           <div><span>Next</span><strong>Knowledge evaluation</strong></div>
         </div>
@@ -178,7 +185,8 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:20px 48px 30p
           <span class="small muted">Self-reported readiness, saved only in this browser. It is not an assessor result.</span>
         </div>
         <div class="toolbar-actions">
-          <a class="btn" href="demo-flow-v1.html">Demo flow</a>
+          <a class="btn" href="kimchi-pitch-short-long.html">Pitch lengths</a>
+          <a class="btn ghost" href="demo-flow-v1.html">Demo flow</a>
           <button class="btn ghost" id="resetPrep" type="button">Reset prep</button>
         </div>
       </div>
@@ -209,6 +217,28 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:20px 48px 30p
         </div>
       </section>
 
+      <section id="pitch-lengths">
+        <h2>Pitch lengths</h2>
+        <p class="lead">Same governed software factory, three depths. Choose the length before you open the product.</p>
+        <div class="pitch-lengths">
+          <article>
+            <h3>30 seconds</h3>
+            <p>One breath for AEs and first contact. Inference executes, the gateway governs, auto routing decides.</p>
+            <a class="btn ghost" href="kimchi-pitch-short-long.html">Open the 30-second pitch</a>
+          </article>
+          <article>
+            <h3>30 minutes</h3>
+            <p>The connected demo: models, gateway, workspaces, Code Review, Ferment, reporting and close.</p>
+            <a class="btn ghost" href="kimchi-pitch-short-long.html">Open the 30-minute demo</a>
+          </article>
+          <article>
+            <h3>45 to 60 minutes</h3>
+            <p>The technical deep dive: every layer, deployment topologies, boundaries and objection handling.</p>
+            <a class="btn ghost" href="kimchi-pitch-short-long.html">Open the deep dive</a>
+          </article>
+        </div>
+      </section>
+
       <section id="prepare">
         <h2>Your preparation plan</h2>
         <p class="lead">Use the links to learn, do the practical proof, then mark the module ready. The checkbox tracks preparation, not certification.</p>
@@ -218,10 +248,10 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:20px 48px 30p
             <span class="label">Learn</span>
             <p>Explain one production loop from work order through identity, policy, routing, execution, review, evidence and deployment.</p>
             <span class="label">Practise</span>
-            <p>Deliver the nine-station factory story in 10 minutes without notes. Make every station create the next.</p>
+            <p>Deliver the 30-second version, the 30-minute demo and the 45 to 60 minute deep dive without notes. Make every station create the next.</p>
             <span class="label">Know the boundary</span>
             <p>Humans set policy and approve plans. The factory does not run itself.</p>
-            <div class="study-links"><a href="https://docs.kimchi.dev/docs/coding-overview" target="_blank" rel="noopener">Coding overview</a><a href="kimchi-feature-map-sales.md" target="_blank" rel="noopener">Factory talk track</a></div>
+            <div class="study-links"><a href="https://docs.kimchi.dev/docs/coding-overview" target="_blank" rel="noopener">Coding overview</a><a href="kimchi-feature-map-sales.md" target="_blank" rel="noopener">Factory talk track</a><a href="kimchi-pitch-short-long.html" target="_blank" rel="noopener">Pitch lengths</a></div>
             <label class="prep-ready"><input type="checkbox" data-prep="m1"><span>I can deliver M1 without prompting</span></label>
           </article>
 
@@ -349,7 +379,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:20px 48px 30p
     </div>
 
     <footer>
-      <span class="footer-rule">Kimchi SE + AE Onboarding v1.0</span>
+      <span class="footer-rule">Kimchi SE + AE Onboarding v1.1</span>
       <span>Preparation guide · evidence frozen 2026-12-01</span>
     </footer>
   </main>
